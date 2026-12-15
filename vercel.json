@@ -88,6 +88,15 @@
       ]
     },
     {
+      "source": "/downloads/(latest.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
       "source": "/r/:code",
       "headers": [
         {
@@ -110,6 +119,10 @@
     {
       "source": "/r/:code",
       "destination": "/r"
+    },
+    {
+      "source": "/downloads/:path*",
+      "destination": "https://pub-b88b45892a584d9a86b0556cc08b9db3.r2.dev/:path*"
     }
   ],
   "crons": [
