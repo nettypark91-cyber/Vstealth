@@ -52,13 +52,19 @@
  <div class="product-demo">
   <div><div class="kicker">A closer look</div><h2 class="demo-h2">Your profile. Your settings. Your checks.</h2><p class="split-copy">The product interface brings everyday profile controls and advanced configuration together. Choose a topic to preview the type of information available in VertexStealth.</p>
    <div class="demo-tabs" role="tablist" aria-label="Product preview options">
-    <button class="demo-tab active" data-demo="proxy" role="tab" aria-selected="true"><strong>Proxy configuration</strong><span>Set a proxy type and test the connection for a profile.</span></button>
-    <button class="demo-tab" data-demo="identity" role="tab" aria-selected="false"><strong>Profile identity</strong><span>Name the profile, pick the engine, device and operating system.</span></button>
-    <button class="demo-tab" data-demo="fingerprint" role="tab" aria-selected="false"><strong>Fingerprint settings</strong><span>Review browser identity and environment parameters.</span></button>
-    <button class="demo-tab" data-demo="check" role="tab" aria-selected="false"><strong>Fingerprint check</strong><span>Inspect selected browser properties after launch.</span></button>
+    <button class="demo-tab active" data-demo="identity" role="tab" aria-selected="true"><strong>Profile identity</strong><span>Name, engine, device and operating system.</span></button>
+    <button class="demo-tab" data-demo="proxy" role="tab" aria-selected="false"><strong>Proxy configuration</strong><span>Set a proxy and test the connection.</span></button>
+    <button class="demo-tab" data-demo="timezone" role="tab" aria-selected="false"><strong>Timezone</strong><span>Match the timezone to the proxy location.</span></button>
+    <button class="demo-tab" data-demo="webrtc" role="tab" aria-selected="false"><strong>WebRTC</strong><span>Control what WebRTC can reveal.</span></button>
+    <button class="demo-tab" data-demo="geolocation" role="tab" aria-selected="false"><strong>Geolocation</strong><span>Decide what sites receive as location.</span></button>
+    <button class="demo-tab" data-demo="fingerprint" role="tab" aria-selected="false"><strong>Navigator & screen</strong><span>Platform, language, user agent and screen.</span></button>
+    <button class="demo-tab" data-demo="hardware" role="tab" aria-selected="false"><strong>Hardware</strong><span>Canvas, WebGL and audio settings.</span></button>
+    <button class="demo-tab" data-demo="media" role="tab" aria-selected="false"><strong>Media devices</strong><span>Mask microphones, speakers and cameras.</span></button>
+    <button class="demo-tab" data-demo="check" role="tab" aria-selected="false"><strong>Fingerprint check</strong><span>Consistency checks after launch.</span></button>
+    <button class="demo-tab" data-demo="reports" role="tab" aria-selected="false"><strong>What the browser reports</strong><span>The values a website can read.</span></button>
    </div>
   </div>
-  <div class="demo-visual"><figure class="demo-shot"><div class="demo-panel-head"><span id="demoTitle">Proxy configuration</span><span class="demo-status">Real app screenshot</span></div><img id="demoImg" src="/app-proxy.webp" width="1599" height="851" alt="VertexStealth proxy settings with a connection test showing exit IP, country, city and ISP" loading="lazy" decoding="async"></figure></div>
+  <div class="demo-visual"><figure class="demo-shot"><div class="demo-panel-head"><span id="demoTitle">Profile identity</span><span class="demo-status">Real app screenshot</span></div><div id="demoImgs"><img src="/app-profile-identity.webp" width="1599" height="855" alt="VertexStealth profile identity page with engine, device, platform and Windows version settings" loading="lazy" decoding="async"></div><figcaption id="demoDesc" class="demo-desc">Give each profile a name and group, then choose the engine (Chrome or Firefox), device, platform and Windows version. Each profile keeps its own isolated folder, separate from every other profile and from the browsers already installed on the machine. A Randomize fingerprint button varies hardware, WebGL and screen values within the platform you picked.</figcaption></figure></div>
  </div>
 </section>
 <section class="section pale" id="fingerprint">
