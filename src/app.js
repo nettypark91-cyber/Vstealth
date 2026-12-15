@@ -26,15 +26,16 @@ document.querySelectorAll('.dd').forEach(dd=>{const b=dd.querySelector('.dd-btn'
  dd.addEventListener('mouseenter',()=>b.setAttribute('aria-expanded','true'));dd.addEventListener('mouseleave',()=>{if(!dd.classList.contains('open'))b.setAttribute('aria-expanded','false');});});
 const yr=document.getElementById('year');if(yr)yr.textContent=new Date().getFullYear();
 const demoData={
- proxy:{title:'Proxy configuration',rows:[['Proxy type','HTTP / HTTPS / SOCKS5'],['Credentials','Optional'],['Connection test','Round-trip check'],['Applied to','Selected profile']]},
- fingerprint:{title:'Fingerprint settings',rows:[['Navigator','User agent, platform, language'],['Display','Screen size & device preset'],['Environment','Fonts, hardware & media'],['Location','Timezone & geolocation']]},
- check:{title:'Fingerprint check',rows:[['Browser state','Profile launched'],['Inspection','Selected browser properties'],['Diagnostics','External test pages'],['Next step','Review and refine settings']]}
+ proxy:{title:'Proxy configuration',src:'/app-proxy.webp',w:1599,h:851,alt:'VertexStealth proxy settings with a connection test showing exit IP, country, city and ISP'},
+ identity:{title:'Profile identity',src:'/app-profile-identity.webp',w:1599,h:855,alt:'VertexStealth profile identity page with engine, device, platform and Windows version settings'},
+ fingerprint:{title:'Fingerprint settings',src:'/app-navigator.webp',w:1599,h:854,alt:'VertexStealth navigator and screen settings including platform, hardware concurrency, language and screen size'},
+ check:{title:'Fingerprint check',src:'/app-fingerprint-check.webp',w:1598,h:851,alt:'VertexStealth fingerprint check listing consistency checks for platform, canvas, fonts, screen, WebRTC and timezone'}
 };
 document.querySelectorAll('.demo-tab').forEach(tab=>tab.addEventListener('click',()=>{
  document.querySelectorAll('.demo-tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false')});
  tab.classList.add('active');tab.setAttribute('aria-selected','true');
  const d=demoData[tab.dataset.demo];document.getElementById('demoTitle').textContent=d.title;
- document.getElementById('demoBody').innerHTML=d.rows.map(r=>'<div class="demo-kv"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
+ const im=document.getElementById('demoImg');im.src=d.src;im.width=d.w;im.height=d.h;im.alt=d.alt;
 }));
 
 (function(){

@@ -176,3 +176,8 @@
 .badge-strip{padding:26px 0;background:#fff;text-align:center}.badge-strip a{display:inline-block}.badge-strip img{max-width:100%;height:auto;display:block}
 .pager{display:flex;align-items:center;justify-content:center;gap:16px;margin:36px 0 0;flex-wrap:wrap}.pager-info{font-size:13px;font-weight:700;color:var(--muted2)}.pager a.btn{text-decoration:none}.pager a.btn.primary{color:#fff}.pager a.btn.outline{color:#1c2b3b}
 .admin-choice{display:grid;gap:12px}.admin-choice h1{margin:0}.admin-choice .auth-sub{margin:0 0 6px}.admin-choice .btn{justify-content:center;text-align:center;text-decoration:none}.admin-choice .btn.primary{color:#fff}.admin-choice .btn.outline{color:#1c2b3b}.admin-choice .auth-links{margin:8px 0 0}
+
+.shot{margin:0;position:relative;width:100%;max-width:560px;background:#fff;border:1px solid #d4e2ee;border-radius:14px;box-shadow:0 32px 80px #1e4f741c;overflow:hidden}.shot img{display:block;width:100%;height:auto}.shot-bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #e6edf4;background:#fbfdff}.demo-shot{margin:0;width:100%;background:#fff;border:1px solid #e0e9f0;border-radius:12px;box-shadow:0 18px 45px #244f6c12;overflow:hidden}.demo-shot img{display:block;width:100%;height:auto}.product-demo .demo-visual{padding:14px}
+@media(max-width:740px){.hero-shot{max-width:100%}}
+
+@media(min-width:981px){.hero-grid{grid-template-columns:.9fr 1.1fr}.hero-shot{max-width:660px}}
