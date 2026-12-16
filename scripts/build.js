@@ -892,8 +892,54 @@ fs.writeFileSync(path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map((u) => `  <url><loc>${siteUrl}${u === '/' ? '/' : u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 
+// ---------- llms.txt (short Markdown map of the site for AI tools: https://llmstxt.org) ----------
+// Built from the same config and posts as the site, so prices and new articles stay current.
+const llmsLink = (name, p, note) => `- [${name.replace(/[\[\]]/g, '')}](${siteUrl}${p}): ${note}`;
+fs.writeFileSync(path.join(dist, 'llms.txt'), [
+  `# ${cfg.name}`,
+  '',
+  `> ${cfg.name} is an antidetect browser and multi-profile manager for Windows 10 and 11 that launches installed Google Chrome or Mozilla Firefox in separate profile folders, with per-profile proxies and configurable fingerprint settings.`,
+  '',
+  `Built by ${cfg.company}. New accounts get a ${P.trialDays}-day free trial with up to ${P.trialProfiles} profiles, then ${money(P.monthly)} per month or ${money(P.yearly)} per year (USD).${live ? '' : ' Paid checkout is not open yet.'} Browser profiles are stored on the user's own computer. The product may be used only for lawful purposes. Support: ${cfg.email}`,
+  '',
+  '## Product',
+  '',
+  llmsLink('Home', '/', 'overview of the product'),
+  llmsLink('Features', '/features', 'profiles, proxies, fingerprint settings and WebRTC options'),
+  llmsLink('Antidetect browser', '/antidetect-browser', 'what an antidetect browser is and how VertexStealth works as one'),
+  llmsLink('Multi-profile management', '/multi-profile-management', 'managing many Chrome and Firefox profiles'),
+  llmsLink('How it works', '/how-it-works', 'create, configure, launch and check a profile'),
+  llmsLink('Pricing', '/pricing', 'free trial and paid plans'),
+  llmsLink('Download', '/download', 'Windows installer and install steps'),
+  llmsLink('System requirements', '/system-requirements', 'supported operating systems and browsers'),
+  '',
+  '## Help and policies',
+  '',
+  llmsLink('FAQ', '/faq', 'common questions and answers'),
+  llmsLink('Documentation', '/docs', 'index of setup guides'),
+  llmsLink('Security and privacy', '/security', 'what stays on the computer and what the servers store'),
+  llmsLink('Acceptable use', '/acceptable-use', 'permitted and prohibited uses'),
+  llmsLink('About', '/about', 'who operates VertexStealth'),
+  '',
+  '## Guides',
+  '',
+  ...posts.map((p) => llmsLink(p.title, '/blog/' + p.slug, p.description)),
+  '',
+  '## Optional',
+  '',
+  llmsLink('Use cases', '/use-cases', 'QA, marketing, research and development workflows'),
+  llmsLink('Product preview', '/product-preview', 'screenshots of the app'),
+  llmsLink('Free proxy list', '/free-proxy-list', 'public proxies tested by VertexStealth'),
+  llmsLink('Partner program', '/partners-program', 'referral commissions'),
+  llmsLink('Terms of Service', '/terms', 'terms for using the product'),
+  llmsLink('Privacy Policy', '/privacy', 'how personal data is handled'),
+  llmsLink('EULA', '/eula', 'software licence'),
+  '',
+].join('\n'));
+
 // ---------- sanity checks ----------
 const problems = [];
+if (/—|&mdash;|&#8212;/.test(fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8'))) problems.push('llms.txt: contains an em dash');
 for (const f of fs.readdirSync(dist).filter((x) => x.endsWith('.html'))) {
   const t = fs.readFileSync(path.join(dist, f), 'utf8');
   if (/\{\{|\}\}/.test(t.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ''))) problems.push(f + ': unreplaced template marker');
