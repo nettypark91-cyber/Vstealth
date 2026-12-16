@@ -51,7 +51,7 @@ document.querySelectorAll('.demo-tab').forEach(tab=>tab.addEventListener('click'
 (function(){
  var dl=document.querySelector('[data-dl]'); if(!dl)return;
  fetch('/api/download',{headers:{Accept:'application/json'}}).then(function(r){return r.ok?r.json():null}).then(function(d){
-  if(!d||!d.url||d.url.indexOf('https://github.com/')!==0)return;
+  if(!d||!d.url||d.url.indexOf('/downloads/')!==0)return;
   dl.setAttribute('href',d.url);
   var v=document.querySelector('[data-dl-version]'); if(v&&d.version){v.textContent='Version '+d.version;v.hidden=false;}
  }).catch(function(){});

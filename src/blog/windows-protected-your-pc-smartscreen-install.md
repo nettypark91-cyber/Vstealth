@@ -19,7 +19,7 @@ The warning means "Windows does not recognize this file yet". It does not mean "
 
 ## How to install VertexStealth past the SmartScreen warning
 
-1. **Download the installer** from the [VertexStealth download page](/download), which links to our official GitHub Releases page. If your browser says the file is not commonly downloaded, open the download list and choose **Keep** (or **Keep anyway**).
+1. **Download the installer** from the [VertexStealth download page](/download), on our official website. If your browser says the file is not commonly downloaded, open the download list and choose **Keep** (or **Keep anyway**).
 2. **Double-click the installer** in your Downloads folder.
 3. When "Windows protected your PC" appears, **click More info**. This is a small link under the message, easy to miss.
 4. Check that the app name shows the VertexStealth setup file. The publisher will read **Unknown publisher**.
@@ -33,9 +33,9 @@ The [download page](/download) shows pictures of the two SmartScreen screens so 
 
 An unsigned file means you have to be more careful about where it comes from. Follow these rules:
 
-- **Download only from our website or our GitHub Releases page.** Do not run copies from forums, chats or file-sharing links, even if they look identical.
+- **Download only from our website.** Do not run copies from forums, chats or file-sharing links, even if they look identical.
 - **Scan it if you want to.** Right-click the file and scan it with Microsoft Defender, or use an online multi-engine scanner. A clean result from several engines is a useful extra check.
-- **Compare checksums when we provide them.** If a release page lists a SHA-256 checksum, open PowerShell in your Downloads folder and run `Get-FileHash "VertexStealth Setup.exe"` (use the real file name), then compare the result with the one on the release page.
+- **Compare checksums when we provide them.** If we list a SHA-256 checksum, open PowerShell in your Downloads folder and run `Get-FileHash "VertexStealth Setup.exe"` (use the real file name), then compare the result with the one we list.
 - **Do not turn off SmartScreen or Windows Security.** You do not need to. Disabling protection to install one program leaves every other download unprotected.
 
 ## What if Windows blocks it completely?
@@ -60,7 +60,7 @@ No. It says Windows does not recognize the app and suggests caution. It appears 
 
 ### Is "Run anyway" safe to click?
 
-It is safe when you are sure the file came from the official VertexStealth download page or GitHub Releases page. If you are unsure where a file came from, click Don't run and download it again from the official page.
+It is safe when you are sure the file came from the official VertexStealth download page. If you are unsure where a file came from, click Don't run and download it again from the official page.
 
 ### Will I see this warning every time I open VertexStealth?
 
