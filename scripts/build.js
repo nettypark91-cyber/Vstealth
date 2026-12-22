@@ -97,18 +97,18 @@ ${faq.map(([q, a]) => `   <details><summary>${esc(q)}</summary><p>${esc(a)}</p><
 
 function pricingHtml() {
   const paidBtn = (cls) => live
-    ? `<a class="btn ${cls}" href="/download">Download, then upgrade in the app</a>`
+    ? `<a class="btn ${cls}" href="/account">Subscribe</a>`
     : `<a class="btn ${cls}" href="${esc(mail('VertexStealth paid plans'))}">Get notified</a>`;
   const note = `New accounts start with a ${P.trialDays}-day trial. All prices are in USD.` + (live
-    ? ' Pay by card, PayPal or crypto (Binance Pay); crypto payments are one-off and do not renew automatically.'
+    ? ' Pay by card through Paystack. Subscriptions renew automatically until you cancel.'
     : ' Paid plans are opening soon: email us and we will let you know.');
   return `<section class="section wrap" id="pricing">
  <div class="section-head"><div class="kicker">Plans &amp; pricing</div><h2>Try it free for ${P.trialDays} days, then choose a plan</h2><p>Every new account gets a ${P.trialDays}-day trial with up to ${P.trialProfiles} profiles. After the trial, a paid plan is needed to keep using your profiles.</p></div>
  <div class="pricing-note">${esc(note)}</div>
  <div class="plans">
   <article class="plan"><h3>Free trial</h3><p>For trying isolated browser profiles and core settings.</p><div class="price">$0 <small>for ${P.trialDays} days</small></div><div class="features-list"><span><b class="check">✓</b> Up to ${P.trialProfiles} browser profiles</span><span><b class="check">✓</b> Chrome and Firefox launch</span><span><b class="check">✓</b> Proxy, fingerprint and WebRTC settings</span></div><a class="btn outline" href="/download">Start free trial</a><p class="plan-note">Then pick Monthly or Yearly. Your profiles are locked, not deleted, until you do.</p></article>
-  <article class="plan"><h3>Monthly</h3><p>Unlimited profiles, billed every month.</p><div class="price">${money(P.monthly)} <small>/ month</small></div><div class="features-list"><span><b class="check">✓</b> Unlimited browser profiles</span><span><b class="check">✓</b> Everything in the trial</span><span><b class="check">✓</b> App updates included</span></div>${paidBtn('outline')}<p class="plan-note">${live ? 'Card, PayPal or crypto.' : 'Checkout opens soon.'}</p></article>
-  <article class="plan featured"><span class="plan-badge">BEST VALUE</span><h3>Yearly</h3><p>Unlimited profiles, billed once a year.</p><div class="price">${money(P.yearly)} <small>/ year</small></div><div class="features-list"><span><b class="check">✓</b> Unlimited browser profiles</span><span><b class="check">✓</b> Everything in the trial</span><span><b class="check">✓</b> Save ${money(saving)} compared with monthly</span></div>${paidBtn('primary')}<p class="plan-note">${live ? 'Card, PayPal or crypto.' : 'Checkout opens soon.'}</p></article>
+  <article class="plan"><h3>Monthly</h3><p>Unlimited profiles, billed every month.</p><div class="price">${money(P.monthly)} <small>/ month</small></div><div class="features-list"><span><b class="check">✓</b> Unlimited browser profiles</span><span><b class="check">✓</b> Everything in the trial</span><span><b class="check">✓</b> App updates included</span></div>${paidBtn('outline')}<p class="plan-note">${live ? 'Pay by card.' : 'Checkout opens soon.'}</p></article>
+  <article class="plan featured"><span class="plan-badge">BEST VALUE</span><h3>Yearly</h3><p>Unlimited profiles, billed once a year.</p><div class="price">${money(P.yearly)} <small>/ year</small></div><div class="features-list"><span><b class="check">✓</b> Unlimited browser profiles</span><span><b class="check">✓</b> Everything in the trial</span><span><b class="check">✓</b> Save ${money(saving)} compared with monthly</span></div>${paidBtn('primary')}<p class="plan-note">${live ? 'Pay by card.' : 'Checkout opens soon.'}</p></article>
  </div>
 </section>`;
 }

@@ -383,8 +383,20 @@
     var cta = clear('planCta');
     cta.appendChild(link('/pricing', kind === 'paid' ? 'Renew or change plan' : kind === 'trial' ? 'Upgrade now' : 'Choose a plan', 'btn primary'));
     cta.appendChild(link('/pricing', 'Compare plans', 'btn outline'));
+    var q = new URLSearchParams(location.search);
+    var canPay = plans.paymentsLive || q.has('testpay');
+    if (canPay && (kind !== 'paid' || q.has('testpay'))) {
+      [['monthly', 'Pay monthly'], ['yearly', 'Pay yearly']].forEach(function (p) {
+        var bt = el('button', 'btn primary', p[1]); bt.type = 'button';
+        bt.addEventListener('click', function () { bt.disabled = true; payApi({ action: 'checkout', plan: p[0] }).then(function (d) { location.href = d.url; }).catch(function (e) { bt.disabled = false; toast(e.message, true); }); });
+        cta.insertBefore(bt, cta.firstChild);
+      });
+    }
+    // Back from Paystack: confirm the payment (the webhook does this too)
+    var ref = q.get('reference');
+    if (ref) { history.replaceState(null, '', location.pathname); payApi({ action: 'verify', reference: ref }).then(function (d) { if (d.status === 'applied') reloadAccount(); else if (d.status !== 'already_applied') toast('Payment not confirmed yet. Refresh in a minute.', true); }).catch(function (e) { toast(e.message, true); }); }
     var pn = $('payNote');
-    if (!plans.paymentsLive) {
+    if (!canPay) {
       pn.hidden = false; pn.textContent = 'Online checkout is opening soon. To upgrade or renew now, ';
       pn.appendChild(link(mailto('Upgrade my VertexStealth plan', 'Account: ' + (u.email || '') + '\nPlan wanted: Monthly / Yearly'), 'email us'));
       pn.appendChild(document.createTextNode(' and we will activate it for you.'));
@@ -493,17 +505,25 @@
 
   async function reloadAccount() { location.reload(); }
 
+  async function payApi(body) {
+    var s = await session(); if (!s) throw { message: 'Please sign in again.' };
+    var r = await fetch('/api/paystack', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s.access_token }, body: JSON.stringify(body) });
+    var d = await r.json().catch(function () { return {}; });
+    if (!r.ok) throw { message: d.error || 'Payment service is not available right now.' };
+    return d;
+  }
+
   async function cancelSubscription() {
     var end = dash.ent && dash.ent.plan_expires_at;
     var r = await ask({ title: 'Cancel your subscription?', danger: true, confirm: 'Cancel subscription', cancel: 'Keep subscription',
       text: ['Your plan will not renew' + (end ? ' and ends on ' + fmtDate(end) : '') + '. You keep full access until then, and you will not be charged again.', 'You can change your mind any time before it ends. Your browser profiles are never deleted; they lock when the plan ends and unlock when you subscribe again.'],
       fields: [{ id: 'reason', label: 'Why are you leaving? (optional)', placeholder: 'Too expensive, missing a feature, no longer needed…' }] });
     if (!r) return;
-    try { await api.rpc('cancel_my_subscription', { p_reason: r.values.reason || null }); toast('Your subscription is cancelled. You keep access until ' + (end ? fmtDate(end) : 'the end of your period') + '.'); setTimeout(reloadAccount, 1800); }
+    try { await payApi({ action: 'cancel' }); await api.rpc('cancel_my_subscription', { p_reason: r.values.reason || null }); toast('Your subscription is cancelled. You keep access until ' + (end ? fmtDate(end) : 'the end of your period') + '.'); setTimeout(reloadAccount, 1800); }
     catch (e) { toast(dbError(e), true); }
   }
   async function resumeSubscription() {
-    try { await api.rpc('resume_my_subscription'); toast('Welcome back. Your subscription will continue.'); setTimeout(reloadAccount, 1500); } catch (e) { toast(dbError(e), true); }
+    try { await payApi({ action: 'resume' }); await api.rpc('resume_my_subscription'); toast('Welcome back. Your subscription will continue.'); setTimeout(reloadAccount, 1500); } catch (e) { toast(dbError(e), true); }
   }
 
   async function exportData() {
@@ -536,6 +556,7 @@
       fields: [{ id: 'email', label: 'Type your email address to confirm: ' + dash.email, placeholder: dash.email, mustEqual: dash.email }, { id: 'reason', label: 'Why are you leaving? (optional)', placeholder: '' }] });
     if (!r) return;
     try {
+      await payApi({ action: 'cancel' }); // stop future charges first
       await api.rpc('delete_my_account', { p_confirm: r.values.email, p_reason: r.values.reason || null });
       try { Object.keys(localStorage).forEach(function (k) { if (k === 'vs.session' || k.indexOf('vs_ref') === 0) localStorage.removeItem(k); }); } catch (e) {}
       $('accountBody').hidden = true;
