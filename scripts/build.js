@@ -100,15 +100,15 @@ function pricingHtml() {
     ? `<a class="btn ${cls}" href="/account">Subscribe</a>`
     : `<a class="btn ${cls}" href="${esc(mail('VertexStealth paid plans'))}">Get notified</a>`;
   const note = `New accounts start with a ${P.trialDays}-day trial. All prices are in USD.` + (live
-    ? ' Pay by card through Paystack. Subscriptions renew automatically until you cancel.'
+    ? ' Pay securely through Paystack. Card subscriptions renew automatically until you cancel.'
     : ' Paid plans are opening soon: email us and we will let you know.');
   return `<section class="section wrap" id="pricing">
  <div class="section-head"><div class="kicker">Plans &amp; pricing</div><h2>Try it free for ${P.trialDays} days, then choose a plan</h2><p>Every new account gets a ${P.trialDays}-day trial with up to ${P.trialProfiles} profiles. After the trial, a paid plan is needed to keep using your profiles.</p></div>
  <div class="pricing-note">${esc(note)}</div>
  <div class="plans">
   <article class="plan"><h3>Free trial</h3><p>For trying isolated browser profiles and core settings.</p><div class="price">$0 <small>for ${P.trialDays} days</small></div><div class="features-list"><span><b class="check">✓</b> Up to ${P.trialProfiles} browser profiles</span><span><b class="check">✓</b> Chrome and Firefox launch</span><span><b class="check">✓</b> Proxy, fingerprint and WebRTC settings</span></div><a class="btn outline" href="/download">Start free trial</a><p class="plan-note">Then pick Monthly or Yearly. Your profiles are locked, not deleted, until you do.</p></article>
-  <article class="plan"><h3>Monthly</h3><p>Unlimited profiles, billed every month.</p><div class="price">${money(P.monthly)} <small>/ month</small></div><div class="features-list"><span><b class="check">✓</b> Unlimited browser profiles</span><span><b class="check">✓</b> Everything in the trial</span><span><b class="check">✓</b> App updates included</span></div>${paidBtn('outline')}<p class="plan-note">${live ? 'Pay by card.' : 'Checkout opens soon.'}</p></article>
-  <article class="plan featured"><span class="plan-badge">BEST VALUE</span><h3>Yearly</h3><p>Unlimited profiles, billed once a year.</p><div class="price">${money(P.yearly)} <small>/ year</small></div><div class="features-list"><span><b class="check">✓</b> Unlimited browser profiles</span><span><b class="check">✓</b> Everything in the trial</span><span><b class="check">✓</b> Save ${money(saving)} compared with monthly</span></div>${paidBtn('primary')}<p class="plan-note">${live ? 'Pay by card.' : 'Checkout opens soon.'}</p></article>
+  <article class="plan"><h3>Monthly</h3><p>Unlimited profiles, billed every month.</p><div class="price">${money(P.monthly)} <small>/ month</small></div><div class="features-list"><span><b class="check">✓</b> Unlimited browser profiles</span><span><b class="check">✓</b> Everything in the trial</span><span><b class="check">✓</b> App updates included</span></div>${paidBtn('outline')}<p class="plan-note">${live ? 'Pay by card in USD. PayPal and Binance Pay coming soon.' : 'Checkout opens soon.'}</p></article>
+  <article class="plan featured"><span class="plan-badge">BEST VALUE</span><h3>Yearly</h3><p>Unlimited profiles, billed once a year.</p><div class="price">${money(P.yearly)} <small>/ year</small></div><div class="features-list"><span><b class="check">✓</b> Unlimited browser profiles</span><span><b class="check">✓</b> Everything in the trial</span><span><b class="check">✓</b> Save ${money(saving)} compared with monthly</span></div>${paidBtn('primary')}<p class="plan-note">${live ? 'Pay by card in USD. PayPal and Binance Pay coming soon.' : 'Checkout opens soon.'}</p></article>
  </div>
 </section>`;
 }
@@ -259,8 +259,8 @@ const sectionPages = [
 <tr><th>Availability</th><td>One trial per account and per device</td><td>After the trial</td><td>After the trial</td></tr>
 <tr><th>When it ends</th><td>A paid plan is required; profiles are locked, not deleted</td><td>Cancel any time; access continues to the end of the period</td><td>Cancel any time; access continues to the end of the period</td></tr>
 <tr><th>Billing period</th><td>None</td><td>1 month</td><td>12 months</td></tr>
-<tr><th>Renewal</th><td>Not applicable</td><td>Automatic for card and PayPal; crypto is a one-off payment</td><td>Automatic for card and PayPal; crypto is a one-off payment</td></tr>
-<tr><th>Payment methods</th><td>Not applicable</td><td>Card, PayPal, crypto (Binance Pay)</td><td>Card, PayPal, crypto (Binance Pay)</td></tr>
+<tr><th>Renewal</th><td>Not applicable</td><td>Automatic for card</td><td>Automatic for card</td></tr>
+<tr><th>Payment methods</th><td>Not applicable</td><td>Card (PayPal and Binance Pay coming soon)</td><td>Card (PayPal and Binance Pay coming soon)</td></tr>
 <tr><th>Refund</th><td>Not applicable</td><td>Full refund within 7 days of your first purchase</td><td>Full refund within 7 days of your first purchase</td></tr>
 </tbody></table>
 <h2>How do cancellation and refunds work?</h2>
@@ -274,7 +274,7 @@ const sectionPages = [
     faqs: [
       ['What does the VertexStealth free trial include?', `A ${P.trialDays}-day trial with up to ${P.trialProfiles} browser profiles, Chrome or Firefox launch, per-profile proxy, fingerprint and WebRTC settings, and the built-in Fingerprint Check. There is one trial per account and per device.`],
       ['What happens when the trial ends?', `You need a paid plan to keep using your profiles. Your profiles are not deleted: they are locked and become usable again as soon as a paid plan is active.`],
-      ['Which payment methods are accepted?', 'Credit or debit card, PayPal and cryptocurrency through Binance Pay. Card and PayPal subscriptions renew automatically; crypto payments are one-off and do not renew automatically.'],
+      ['Which payment methods are accepted?', 'Credit or debit card, charged in US dollars. Subscriptions renew automatically until you cancel. PayPal and Binance Pay are coming soon.'],
     ], nodes: () => [software()] },
   { slug: 'faq', ids: ['faq'], crumb: 'FAQ', title: 'FAQ: VertexStealth Antidetect Browser', desc: 'Answers about browser profiles, proxies, fingerprint settings, plans and supported workflows in VertexStealth.',
     answer: 'These answers cover what VertexStealth is, how profiles and proxies work, which plans exist, and how privacy and account separation work.', nodes: () => [faqNode(faq)], grouped: [

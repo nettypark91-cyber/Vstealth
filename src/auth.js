@@ -386,7 +386,7 @@
     var q = new URLSearchParams(location.search);
     var canPay = plans.paymentsLive || q.has('testpay');
     if (canPay && (kind !== 'paid' || q.has('testpay'))) {
-      [['monthly', 'Pay monthly'], ['yearly', 'Pay yearly']].forEach(function (p) {
+      [['yearly', 'Pay yearly ($' + plans.yearly + ')'], ['monthly', 'Pay monthly ($' + plans.monthly + ')']].forEach(function (p) {
         var bt = el('button', 'btn primary', p[1]); bt.type = 'button';
         bt.addEventListener('click', function () { bt.disabled = true; payApi({ action: 'checkout', plan: p[0] }).then(function (d) { location.href = d.url; }).catch(function (e) { bt.disabled = false; toast(e.message, true); }); });
         cta.insertBefore(bt, cta.firstChild);

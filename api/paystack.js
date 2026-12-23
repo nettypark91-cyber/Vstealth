@@ -17,7 +17,8 @@ module.exports = async (req, res) => {
       const code = P.plans()[b.plan];
       if (!code) throw new C.HttpError(400, 'That plan is not available.');
       if ((await P.subscriptions(user.id)).some((s) => s.status === 'active')) throw new C.HttpError(400, 'You already have an active subscription. Cancel it first to change plan.');
-      const d = await P.ps('/transaction/initialize', { email: user.email, amount: Math.round(cfg.pricing[b.plan] * 100), currency: C.env('PAYSTACK_CURRENCY', 'USD'), plan: code, channels: ['card'], callback_url: C.SITE() + '/account', metadata: { user_id: user.id } });
+      const d = await P.ps('/transaction/initialize', { email: user.email, amount: Math.round(cfg.pricing[b.plan] * 100), currency: 'USD', plan: code, channels: ['card'], metadata: { user_id: user.id },
+        callback_url: C.SITE() + '/account' });
       return C.send(res, 200, { url: d.authorization_url });
     }
     if (b.action === 'verify') return C.send(res, 200, await P.applyPayment(String(b.reference || ''), user.id));

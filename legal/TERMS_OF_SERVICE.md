@@ -32,9 +32,9 @@ VertexStealth lets you create and launch separate browser profiles, each with it
 
 Prices are in US dollars and exclude any applicable taxes (such as VAT or sales tax), which are added at checkout where required.
 
-**Payment methods.** We accept payment by credit or debit card, by PayPal, and by cryptocurrency through Binance Pay. Payments are processed by independent third-party payment providers; we do not receive or store your full card number. You authorise us and our payment providers to charge the payment method you select.
+**Payment methods.** We accept credit or debit card, charged in US dollars and processed by Paystack. PayPal and Binance Pay are coming soon. We do not receive or store your full card number. You authorise us and our payment provider to charge the payment method you select.
 
-**Renewal.** Card and PayPal subscriptions renew automatically at the end of each billing period at the then-current price until you cancel. Cryptocurrency payments are one-off payments for a single billing period and do not renew automatically; we will remind you before your access expires so you can pay again. Cryptocurrency payments are priced in US dollars and converted at the rate shown at checkout; network and exchange fees are your responsibility, and you must send the exact amount requested.
+**Renewal.** Card subscriptions renew automatically at the end of each billing period at the then-current price until you cancel.
 
 **Cancellation.** You may cancel a subscription at any time from the Billing section of your account page, from your payment provider's subscription settings, or by emailing support@vertexstealth.top. Cancellation takes effect at the end of the current billing period; you keep paid access until then and are not charged again.
 

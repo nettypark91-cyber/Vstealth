@@ -5,7 +5,7 @@
   "siteUrl": "",
   "downloadUrl": "/downloads/VertexStealth-Setup-0.2.8.exe",
   "downloadVersion": "0.2.8",
-  "paymentsLive": false,
+  "paymentsLive": true,
   "pricing": {
     "monthly": 10,
     "yearly": 89,
