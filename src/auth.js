@@ -281,6 +281,11 @@
   } else if (page === 'account') {
     (async function () {
       var s = hashSession || await session();
+      var chosen = new URLSearchParams(location.search).get('plan');
+      if (chosen === 'monthly' || chosen === 'yearly') {
+        try { localStorage.setItem('vs_plan', JSON.stringify({ p: chosen, t: Date.now() })); } catch (e) {}
+        history.replaceState(null, '', location.pathname);
+      }
       if (!s) { location.replace('/login?next=/account'); return; }
       var u = await api.getUser().catch(function () { return s.user; }) || s.user || {};
       $('accountBody').hidden = false;
@@ -391,6 +396,13 @@
         bt.addEventListener('click', function () { bt.disabled = true; payApi({ action: 'checkout', plan: p[0] }).then(function (d) { location.href = d.url; }).catch(function (e) { bt.disabled = false; toast(e.message, true); }); });
         cta.insertBefore(bt, cta.firstChild);
       });
+    }
+    // Came from a Subscribe button: go straight to Paystack
+    var want = null;
+    try { want = JSON.parse(localStorage.getItem('vs_plan')); localStorage.removeItem('vs_plan'); } catch (e) {}
+    if (canPay && want && Date.now() - want.t < 3600000 && (want.p === 'monthly' || want.p === 'yearly')) {
+      if (kind === 'paid' && !(prof && prof.is_admin)) toast('You already have an active plan.');
+      else { toast('Opening secure checkout...'); payApi({ action: 'checkout', plan: want.p }).then(function (d) { location.href = d.url; }).catch(function (e) { toast(e.message, true); }); }
     }
     // Back from Paystack: confirm the payment (the webhook does this too)
     var ref = q.get('reference');
