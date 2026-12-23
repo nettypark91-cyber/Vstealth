@@ -26,6 +26,7 @@ const sent = []; const banUntil = {}; const rlDb = {};
 const json = (o, s = 200) => ({ ok: s < 300, status: s, text: async () => JSON.stringify(o), json: async () => o });
 global.fetch = async (url, opt = {}) => {
   const u = new URL(url); const m = opt.method || 'GET'; const auth = (opt.headers || {}).Authorization || '';
+  if (u.host.endsWith('.r2.dev')) return /0\.2\.2\.exe$/.test(u.pathname) ? { ok: true, status: 200 } : { ok: false, status: 404 };
   if (u.host === 'github.com') return (opt.method === 'HEAD' && /\/0\.2\.[12]\//.test(u.pathname)) ? { ok: true, status: 200 } : { ok: false, status: 404 };
   if (u.host === 'api.github.com') return json({ tag_name: 'v0.2.2', published_at: iso(now), assets: [{ name: 'VertexStealth-Setup-0.2.2.exe.blockmap', browser_download_url: 'x', size: 1 }, { name: 'VertexStealth-Setup-0.2.2.exe', browser_download_url: 'https://github.com/tonnydominic90-sketch/VertexStealth-Release/releases/download/0.2.2/VertexStealth-Setup-0.2.2.exe', size: 90000000 }] });
   if (u.host === 'api.brevo.com') {
@@ -160,15 +161,14 @@ const call = async (handler, body, token = 'tok-a1', method = 'POST', headers = 
 
   // releases / download link
   r = await call(download, {}, '', 'GET'); assert.strictEqual(r.data.url, null, 'nothing set yet');
-  r = await call(admin, { action: 'latestRelease' }); assert.strictEqual(r.data.version, '0.2.2'); assert(/\.exe$/.test(r.data.url) && !/blockmap/.test(r.data.url));
-  const good = 'https://github.com/tonnydominic90-sketch/VertexStealth-Release/releases/download/0.2.2/VertexStealth-Setup-0.2.2.exe';
+  const good = require('../site.config.json').releaseBase + '/VertexStealth-Setup-0.2.2.exe';
   assert.strictEqual((await call(admin, { action: 'setDownload', version: '0.2.2', url: 'https://evil.com/x.exe' })).status, 400, 'foreign host rejected');
   assert.strictEqual((await call(admin, { action: 'setDownload', version: '0.2.2', url: good.replace('.exe', '.zip') })).status, 400, 'non-exe rejected');
-  assert.strictEqual((await call(admin, { action: 'setDownload', version: '9.9.9', url: good.replace(/0\.2\.2/g, '9.9.9') })).status, 400, 'missing file rejected');
+  assert.strictEqual((await call(admin, { action: 'setDownload', version: '9.9.9', url: good.replace('0.2.2.exe', '9.9.9.exe') })).status, 400, 'missing file rejected');
   assert.strictEqual((await call(admin, { action: 'setDownload', version: 'bad version!', url: good })).status, 400, 'bad version rejected');
   assert.strictEqual((await call(admin, { action: 'setDownload', version: '0.2.2', url: good }, 'tok-u1')).status, 403, 'non-admin rejected');
   r = await call(admin, { action: 'setDownload', version: '0.2.2', url: good }); assert.strictEqual(r.status, 200, JSON.stringify(r.data));
-  r = await call(download, {}, '', 'GET'); assert.strictEqual(r.data.url, good); assert.strictEqual(r.data.version, '0.2.2');
+  r = await call(download, {}, '', 'GET'); assert.strictEqual(r.data.url, '/downloads/VertexStealth-Setup-0.2.2.exe'); assert.strictEqual(r.data.version, '0.2.2');
   r = await call(admin, { action: 'getDownload' }); assert.strictEqual(r.data.current.version, '0.2.2'); console.log('releases OK');
   r = await call(admin, { action: 'setupCheck' }); assert.strictEqual(r.status, 200); assert(r.data.checks.length > 10); console.log('setup check OK:', r.data.checks.filter((c) => !c.ok).map((c) => c.name).join(', ') || 'all green');
   console.log('\nALL API TESTS PASSED');

@@ -226,15 +226,16 @@
       cur ? h('div', { class: 'adm-list' }, h('div', null, h('b', { text: 'Version ' + cur.version }), h('span', { text: ' · set ' + fdate(cur.updatedAt) })), h('a', { href: cur.url, rel: 'noopener', text: cur.url }))
           : h('p', { class: 'adm-sub', text: 'Nothing set here yet, so the website uses the link built into the site. Save a release below to take over.' })));
     main.appendChild(h('div', { class: 'adm-sub', text: ' ' }));
-    var ver = h('input', { type: 'text', placeholder: 'e.g. 0.2.2', value: cur ? cur.version : '' });
-    var url = h('input', { type: 'text', placeholder: d.prefix + '0.2.2/VertexStealth-Setup-0.2.2.exe', value: cur ? cur.url : '' }); url.style.width = '100%';
+    var ver = h('input', { type: 'text', placeholder: 'e.g. 0.3.0', value: cur ? cur.version : '' });
+    var url = h('input', { type: 'text', placeholder: 'https://pub-....r2.dev/VertexStealth-Setup-0.3.0.exe', value: '' }); url.style.width = '100%';
     var info = h('p', { class: 'adm-sub', text: '' });
-    var det = h('button', { class: 'adm-btn', text: 'Detect latest from GitHub', onclick: async function () { det.disabled = true; var r = await safe(function () { return api('latestRelease'); }); det.disabled = false; if (r) { ver.value = r.version; url.value = r.url; info.textContent = 'Found ' + r.name + ' (' + (r.size / 1048576).toFixed(1) + ' MB), published ' + fdate(r.publishedAt) + '. Review, then Save.'; } } });
+    // Fill in the version from the file name
+    url.addEventListener('input', function () { var m = url.value.match(/(\d+\.\d+\.\d+)\.exe\s*$/i); if (m) ver.value = m[1]; });
     var save = h('button', { class: 'adm-btn pri', text: 'Save and publish', onclick: async function () { save.disabled = true; var r = await safe(function () { return api('setDownload', { version: ver.value, url: url.value }); }); save.disabled = false; if (r) { toast('Download updated to ' + r.version); vReleases(); } } });
     main.appendChild(h('div', { class: 'adm-box' }, h('h2', { text: 'Publish a new version' }),
-      h('label', { class: 'f', text: 'Version' }), ver, h('p', { text: ' ' }), h('label', { class: 'f', text: 'Installer link (.exe on GitHub Releases)' }), url, info,
-      h('div', { class: 'adm-bar' }, det, save),
-      h('p', { class: 'adm-sub', text: 'Steps for each release: 1) publish the release on GitHub with the installer attached. 2) Click Detect latest (or paste the link). 3) Save and publish. The server checks that GitHub really has the file before saving.' })));
+      h('label', { class: 'f', text: 'Cloudflare installer link (.exe)' }), url, h('p', { text: ' ' }), h('label', { class: 'f', text: 'Version' }), ver, info,
+      h('div', { class: 'adm-bar' }, save),
+      h('p', { class: 'adm-sub', text: 'Steps for each release: 1) upload the installer to your Cloudflare R2 bucket. 2) Paste its link here. 3) Save and publish. The server checks that the file exists, and visitors get it from your own website address.' })));
   }
 
   // ---- Free proxies ----

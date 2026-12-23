@@ -3,8 +3,8 @@
   "company": "Vertex Tech Solutions",
   "email": "support@vertexstealth.top",
   "siteUrl": "",
-  "downloadUrl": "/downloads/VertexStealth-Setup-0.2.8.exe",
-  "downloadVersion": "0.2.8",
+  "downloadUrl": "/downloads/VertexStealth-Setup-0.2.9.exe",
+  "downloadVersion": "0.2.9",
   "paymentsLive": true,
   "pricing": {
     "monthly": 10,
@@ -17,8 +17,9 @@
     "anonKey": ""
   },
   "adminPath": "/vx-c9644dbbde18",
+  "releaseBase": "https://pub-b88b45892a584d9a86b0556cc08b9db3.r2.dev",
   "releasesRepo": "tonnydominic90-sketch/VertexStealth-Release",
-  "downloadDirectUrl": "/downloads/VertexStealth-Setup-0.2.8.exe",
+  "downloadDirectUrl": "/downloads/VertexStealth-Setup-0.2.9.exe",
   "partners": {
     "commissionPercent": 20,
     "attributionDays": 30,

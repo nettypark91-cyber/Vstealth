@@ -6,7 +6,7 @@ const PX = require('./_lib/proxies');
 const { MAP, HttpError, sb, gotrueAdmin, listAllAuthUsers, isBannedNow, isPaid, audit, env, SITE } = C;
 const col = MAP.columns;
 const FOREVER = '876000h';
-const releasePrefix = () => `https://github.com/${MAP.releasesRepo}/releases/download/`;
+const RELEASE_BASE = require('../site.config.json').releaseBase.replace(/\/$/, '');
 const PLAN_VALUES = Object.assign({ free: 'free', monthly: 'monthly', yearly: 'yearly' }, MAP.planValues || {});
 
 async function fetchAll(path, cap = 20000) {
@@ -161,26 +161,20 @@ const ACTIONS = {
   async getDownload() {
     const rows = await sb('/site_settings?key=eq.download&select=value,updated_at,updated_by').catch(() => []);
     const v = rows && rows[0] ? rows[0].value : null;
-    return { current: v ? { url: v.url, version: v.version, updatedAt: rows[0].updated_at } : null, repo: MAP.releasesRepo, prefix: releasePrefix() };
-  },
-
-  async latestRelease() {
-    const r = await fetch(`https://api.github.com/repos/${MAP.releasesRepo}/releases/latest`, { headers: { 'User-Agent': 'vertexstealth-admin', Accept: 'application/vnd.github+json' } });
-    if (r.status === 404) throw new HttpError(404, 'No published release found yet in ' + MAP.releasesRepo + '. Publish one on GitHub first (drafts do not count).');
-    if (!r.ok) throw new HttpError(502, 'GitHub did not answer (HTTP ' + r.status + '). Paste the link by hand instead.');
-    const d = await r.json();
-    const asset = (d.assets || []).find((a) => /\.exe$/i.test(a.name) && !/blockmap/i.test(a.name));
-    if (!asset) throw new HttpError(404, `Release ${d.tag_name} has no .exe file attached.`);
-    return { version: String(d.tag_name || '').replace(/^v/i, ''), url: asset.browser_download_url, name: asset.name, size: asset.size, publishedAt: d.published_at };
+    return { current: v ? { url: v.url, version: v.version, updatedAt: rows[0].updated_at } : null };
   },
 
   async setDownload(b, admin) {
-    const url = String(b.url || '').trim(); const version = String(b.version || '').trim();
-    if (!url.startsWith(releasePrefix()) || !/\.exe$/i.test(url) || /\s/.test(url) || url.length > 300) throw new HttpError(400, 'The link must be a .exe file in your releases repo: ' + releasePrefix() + '…');
+    const version = String(b.version || '').trim().replace(/^v/i, '');
+    // Accept the Cloudflare link (or a /downloads/ link) and always publish it on our own domain
+    const m = String(b.url || '').trim().match(/^(.*\/)([A-Za-z0-9._-]{1,150}\.exe)$/i);
+    const allowed = [RELEASE_BASE + '/', '/downloads/', SITE() + '/downloads/'];
+    if (!m || !allowed.includes(m[1])) throw new HttpError(400, 'Paste a .exe link from your Cloudflare bucket: ' + RELEASE_BASE + '/…');
+    const url = '/downloads/' + m[2];
     if (!/^[0-9A-Za-z.+-]{1,30}$/.test(version)) throw new HttpError(400, 'Enter a version like 0.2.2.');
     let ok = false, code = 0;
-    try { const h = await fetch(url, { method: 'HEAD', redirect: 'follow' }); ok = h.ok; code = h.status; } catch (e) { code = 0; }
-    if (!ok) throw new HttpError(400, `GitHub could not find that file (HTTP ${code || 'no answer'}). Check the version and file name.`);
+    try { const h = await fetch(RELEASE_BASE + '/' + m[2], { method: 'HEAD', redirect: 'follow' }); ok = h.ok; code = h.status; } catch (e) { code = 0; }
+    if (!ok) throw new HttpError(400, `Cloudflare could not find that file (HTTP ${code || 'no answer'}). Upload it to the bucket first and check the file name.`);
     await sb('/site_settings?on_conflict=key', { method: 'POST', prefer: 'resolution=merge-duplicates', body: { key: 'download', value: { url, version }, updated_at: new Date().toISOString(), updated_by: admin.id } });
     await audit(admin, 'set_download', null, { url, version });
     return { ok: true, url, version };
