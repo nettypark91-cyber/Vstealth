@@ -381,7 +381,7 @@ const dlDirect = (process.env.DOWNLOAD_DIRECT_URL || cfg.downloadDirectUrl || ''
 if (dlDirect && !/^(https:\/\/|\/downloads\/)/.test(dlDirect)) throw new Error('downloadDirectUrl must start with https:// or /downloads/');
 const dlCard = dlUrl
   ? `<div class="dl-card"><h2>VertexStealth for Windows</h2><p>Official installer, downloaded straight from the VertexStealth website.</p><a class="btn primary" href="${esc(dlDirect)}" rel="noopener" data-dl>Download installer <span>↓</span></a><p class="dl-started" id="dlStarted" hidden>Your download is starting. When it finishes, open the file and follow the steps below. Not starting? <a href="${esc(dlUrl)}" rel="noopener">Try the direct link</a>.</p><div class="dl-meta"><span>Windows 10 / 11</span>${cfg.downloadVersion ? `<span data-dl-version>Version ${esc(cfg.downloadVersion)}</span>` : '<span data-dl-version hidden></span>'}<span>Official download</span></div></div>
-<div class="dl-notice"><strong>Windows may warn you when you open the installer.</strong> The installer is not code-signed yet, so Windows SmartScreen can show "Windows protected your PC". It is expected, and it takes about 10 seconds to continue. Follow the <a href="/download">steps below</a> or read <a href="/blog/windows-protected-your-pc-smartscreen-install">why this happens</a>.</div>`
+<div class="dl-notice"><strong>Windows may warn you when you open the installer.</strong> The installer is not code-signed yet, so Windows SmartScreen can show "Windows protected your PC". It is expected, and it takes about 10 seconds to continue. Follow the <a href="#install-steps">steps below</a> or read <a href="/blog/windows-protected-your-pc-smartscreen-install">why this happens</a>.</div>`
   : `<div class="dl-card"><h2>VertexStealth for Windows</h2><div class="dl-soon">The Windows installer is not published yet. Email us and we will tell you as soon as it is available.</div><a class="btn primary" href="${esc(mail('VertexStealth download notification'))}">Notify me</a><div class="dl-meta"><span>Windows 10 / 11</span></div></div>`;
 const steps = [
   ['Download the installer', 'Click Download installer and save the .exe file from the official VertexStealth website. Your browser may say the file is not commonly downloaded: open the download list and choose Keep (or Keep anyway).', 'Click <b>Download installer</b> and save the <b>.exe</b> file from the official VertexStealth website. Your browser may say the file is not commonly downloaded: open the download list and choose <b>Keep</b> (or <b>Keep anyway</b>).'],
@@ -404,7 +404,7 @@ const dlFaq = [
 ];
 page({
   file: 'download.html', title: 'Download VertexStealth Antidetect Browser for Windows', canonicalPath: '/download', crumb: 'Download',
-  desc: 'Download VertexStealth for Windows, an antidetect browser and multi-profile manager. Free ' + P.trialDays + '-day trial with up to ' + P.trialProfiles + ' browser profiles; uses your installed Chrome or Firefox.',
+  desc: 'Download VertexStealth for Windows 10 and 11. Free ' + P.trialDays + '-day trial with up to ' + P.trialProfiles + ' browser profiles, plus install steps and SmartScreen help.',
   nodes: [software(), howtoNode(dlSteps), faqNode(dlFaq)],
   main: `<section class="page"><div class="wrap page-narrow">
 <div class="kicker">Download</div>
@@ -412,7 +412,7 @@ page({
 <p class="lead">VertexStealth for Windows is an antidetect browser and multi-profile manager. It launches your installed Chrome or Firefox with separate profile folders, proxies and fingerprint settings.</p>
 ${dlCard}
 <div class="dl-notice ref-note" id="refNote" hidden><strong>Referral code <span data-ref-code></span> is saved on this device.</strong> To make sure your referral is recorded, <a href="/signup">create your VertexStealth account here on the website first</a> (the same account works in the desktop app), then sign in to the app.</div>
-<h2 class="dl-h2">How do I install VertexStealth on Windows?</h2>
+<h2 class="dl-h2" id="install-steps">How do I install VertexStealth on Windows?</h2>
 <p class="dl-intro">Windows will probably show a blue "Windows protected your PC" window the first time. Here is exactly what to do.</p>
 <ol class="sm-steps">
 ${steps.map(([n, , h]) => `<li><strong>${esc(n)}</strong><span>${h}</span></li>`).join('\n')}
