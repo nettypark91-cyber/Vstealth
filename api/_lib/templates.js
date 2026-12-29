@@ -57,6 +57,20 @@ function renderBody(body, vars) {
   return { html, plain };
 }
 
+// Sender block shown under every message sent from the admin panel.
+const SENDER = {
+  name: 'VertexStealth',
+  title: 'Official VertexStealth Team',
+  about: 'VertexStealth is an antidetect browser and multi-profile manager for Windows that keeps each account in its own separate browser profile.',
+};
+
+function signature(siteUrl) {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px;border-top:1px solid #dfe8f0;width:100%"><tr>
+<td width="68" valign="top" style="padding-top:18px"><img src="${esc(siteUrl)}/icon-192.png" width="56" height="56" alt="VertexStealth logo" style="display:block;border-radius:50%"></td>
+<td valign="top" style="padding-top:18px;line-height:1.45"><div style="font-size:15px;font-weight:700">${esc(SENDER.name)}</div><div style="font-size:13px;color:#0875c9">${esc(SENDER.title)}</div><div style="font-size:13px;color:#6b798b;margin-top:4px">${esc(SENDER.about)}</div></td>
+</tr></table>`;
+}
+
 function layout({ subject, bodyHtml, category, unsubscribeUrl, supportEmail, siteUrl }) {
   const foot = category === 'marketing'
     ? `You are receiving this because you have a VertexStealth account. <a href="${esc(unsubscribeUrl)}" style="color:#6b798b">Unsubscribe from product news</a>.`
@@ -64,9 +78,9 @@ function layout({ subject, bodyHtml, category, unsubscribeUrl, supportEmail, sit
   return `<!doctype html><html><body style="margin:0;background:#f4f7fb;font-family:Segoe UI,Arial,sans-serif;color:#1b2a3a">
 <div style="max-width:600px;margin:0 auto;padding:28px 16px">
 <div style="font-size:20px;font-weight:800;letter-spacing:-.03em;margin:0 0 18px"><img src="${esc(siteUrl)}/icon-192.png" width="30" height="30" alt="" style="vertical-align:middle;border-radius:8px;margin-right:8px">Vertex<span style="color:#169ee8">Stealth</span></div>
-<div style="background:#fff;border:1px solid #dfe8f0;border-radius:14px;padding:28px;font-size:15px;line-height:1.6">${bodyHtml}</div>
+<div style="background:#fff;border:1px solid #dfe8f0;border-radius:14px;padding:28px;font-size:15px;line-height:1.6">${bodyHtml}${signature(siteUrl)}</div>
 <p style="font-size:12px;color:#6b798b;margin:18px 4px 0;line-height:1.6">${foot}<br>Vertex Tech Solutions · <a href="mailto:${esc(supportEmail)}" style="color:#6b798b">${esc(supportEmail)}</a> · <a href="${esc(siteUrl)}" style="color:#6b798b">${esc(siteUrl.replace(/^https?:\/\//, ''))}</a></p>
 </div></body></html>`;
 }
 
-module.exports = { TEMPLATES, renderBody, layout, fill };
+module.exports = { TEMPLATES, renderBody, layout, fill, SENDER };

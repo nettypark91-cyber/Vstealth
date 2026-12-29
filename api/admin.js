@@ -1,6 +1,6 @@
 'use strict';
 const C = require('./_lib/common');
-const { TEMPLATES, renderBody, layout, fill } = require('./_lib/templates');
+const { TEMPLATES, renderBody, layout, fill, SENDER } = require('./_lib/templates');
 const { sendBatch } = require('./_lib/mailer');
 const PX = require('./_lib/proxies');
 const { MAP, HttpError, sb, gotrueAdmin, listAllAuthUsers, isBannedNow, isPaid, audit, env, SITE } = C;
@@ -384,7 +384,7 @@ function buildEmail(r, subjectT, bodyT, category) {
   const { html, plain } = renderBody(bodyT, vars);
   const unsub = C.unsubLink(r.email);
   const doc = layout({ subject, bodyHtml: html, category, unsubscribeUrl: unsub, supportEmail: vars.support_email, siteUrl: SITE() });
-  const text = plain + '\n\nVertexStealth' + (category === 'marketing' ? `\nUnsubscribe from product news: ${unsub}` : '');
+  const text = plain + `\n\n--\n${SENDER.name}\n${SENDER.title}\n${SENDER.about}` + (category === 'marketing' ? `\nUnsubscribe from product news: ${unsub}` : '');
   const headers = category === 'marketing' ? { 'List-Unsubscribe': `<${unsub}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } : undefined;
   return { to: r.email, subject, html: doc, text, headers };
 }
