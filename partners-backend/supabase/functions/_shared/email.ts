@@ -16,7 +16,7 @@ export async function sendEmail(m: Mail): Promise<boolean> {
   try {
     const body: Record<string, unknown> = {
       sender: parseAddress(env("EMAIL_FROM", "VertexStealth <support@vertexstealth.top>")),
-      to: [{ email: m.to }], subject: m.subject, htmlContent: m.html, textContent: m.text,
+      to: [{ email: m.to }], subject: m.subject, htmlContent: m.html, textContent: m.text + senderText,
     };
     const rt = env("EMAIL_REPLY_TO"); if (rt) body.replyTo = parseAddress(rt);
     const r = await fetch(env("BREVO_API_URL", "https://api.brevo.com/v3/smtp/email"), {
@@ -29,10 +29,24 @@ export async function sendEmail(m: Mail): Promise<boolean> {
   } catch (e) { console.error("email error", String(e)); return false; }
 }
 
+// Sender block shown at the bottom of every partner email.
+const SENDER = {
+  name: "VertexStealth",
+  title: "Official VertexStealth Team",
+  about: "VertexStealth is an antidetect browser and multi-profile manager for Windows that keeps each account in its own separate browser profile.",
+};
+const senderText = `\n--\n${SENDER.name}\n${SENDER.title}\n${SENDER.about}\n`;
+const signature = () =>
+  `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:28px;border-top:1px solid #dfe8f0;width:100%"><tr>
+<td width="68" valign="top" style="padding-top:18px"><img src="${siteUrl()}/icon-192.png" width="56" height="56" alt="VertexStealth logo" style="display:block;border-radius:50%"></td>
+<td valign="top" style="padding-top:18px;line-height:1.45"><div style="font-size:15px;font-weight:700">${SENDER.name}</div><div style="font-size:13px;color:#0875c9">${SENDER.title}</div><div style="font-size:13px;color:#6b798b;margin-top:4px">${SENDER.about}</div></td>
+</tr></table>`;
+
 const shell = (title: string, body: string) =>
   `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1a2433;line-height:1.6">
 <p style="margin:0 0 16px"><img src="${siteUrl()}/icon-192.png" width="34" height="34" alt="VertexStealth" style="vertical-align:middle;border-radius:9px"> <b style="font-size:17px;vertical-align:middle">VertexStealth</b></p>
 <h2 style="margin:0 0 14px">${esc(title)}</h2>${body}
+${signature()}
 <p style="color:#7a8898;font-size:12px;margin-top:28px">VertexStealth Partner Program</p></div>`;
 
 const btn = (href: string, label: string) =>
